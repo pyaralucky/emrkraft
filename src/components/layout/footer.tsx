@@ -38,7 +38,7 @@ export function Footer() {
         </div>
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} EMRKraft · <span className="text-slate-300">{site.domain}</span>
+            © {new Date().getFullYear()} <span className="text-slate-300">{site.legalName}</span> · {site.domain}
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li><Link href="/privacy" className="hover:text-white">Privacy Policy</Link></li>

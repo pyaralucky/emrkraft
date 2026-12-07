@@ -27,6 +27,7 @@ const organizationLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: site.name,
+  legalName: site.legalName,
   url: site.url,
   logo: `${site.url}/icon.svg`,
   description: site.description,

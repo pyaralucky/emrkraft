@@ -43,6 +43,11 @@ export default function ContactPage() {
                 </li>
               ))}
             </ul>
+            <p className="mt-8 text-sm text-muted">
+              <span className="font-semibold text-ink">{site.legalName}</span>
+              <br />
+              India
+            </p>
           </div>
           <div className="rounded-[1.75rem] border border-line bg-white p-6 shadow-lift sm:p-10">
             <h2 className="font-display text-xl font-bold text-navy">Send us a message</h2>

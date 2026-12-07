@@ -4,6 +4,7 @@ import { CtaSection } from "@/components/sections/cta";
 import { PageHero } from "@/components/sections/page-hero";
 import { pillars } from "@/content/shared";
 import { breadcrumbLd, buildMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 export const metadata = buildMetadata({
   title: "About Us — Crafting Intelligent Healthcare Infrastructure",
@@ -42,6 +43,9 @@ export default function AboutPage() {
               </p>
               <p className="text-muted">
                 EMRKraft brings clinical documentation, practice management and AI assistance into one connected platform. We are starting in India — with dermatology as the first specialty we are designing for in depth — and building for healthcare systems everywhere.
+              </p>
+              <p className="border-t border-line pt-6 text-base text-muted">
+                EMRKraft is a product of <strong className="text-ink">{site.legalName}</strong>, a company registered in India.
               </p>
             </div>
           </Reveal>

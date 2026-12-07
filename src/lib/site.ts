@@ -1,5 +1,6 @@
 export const site = {
   name: "EMRKraft",
+  legalName: "EMRKRAFT HEALTHTECH (OPC) PRIVATE LIMITED",
   domain: "emrkraft.com",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://emrkraft.com").replace(/\/$/, ""),
   appUrl: (process.env.NEXT_PUBLIC_APP_URL ?? "https://app.emrkraft.com").replace(/\/$/, ""),

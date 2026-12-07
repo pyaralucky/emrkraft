@@ -15,7 +15,7 @@ export default function TermsPage() {
       title="Terms of Service"
       updated="7 December 2026"
       sections={[
-        { heading: "About these terms", body: <p>These terms govern your use of the EMRKraft website at {site.domain}. Use of the EMRKraft application is governed by a separate customer agreement.</p> },
+        { heading: "About these terms", body: <p>These terms govern your use of the EMRKraft website at {site.domain}, operated by {site.legalName}. Use of the EMRKraft application is governed by a separate customer agreement.</p> },
         { heading: "Informational content", body: <p>Content on this website is provided for general information about our products. It is not medical advice. Product features described as &ldquo;planned&rdquo; are not yet available and may change.</p> },
         { heading: "Product illustrations", body: <p>Screens shown on this website are illustrative. All patient names and clinical details shown are fictional sample data.</p> },
         { heading: "Acceptable use", body: <p>You agree not to misuse this website, including attempting to disrupt it, gain unauthorised access, or submit false or unlawful information through its forms.</p> },
