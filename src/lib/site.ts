@@ -12,8 +12,8 @@ export const site = {
   phoneDisplay: "+91 72050 28787",
   /** Registered address, as on the company's official records. */
   address: {
-    lines: ["1, Mayurbhanj, Belgodia Deulasahi", "Baripada, Mayurbhanj – 757001", "Orissa, India"],
-    street: "1, Mayurbhanj, Belgodia Deulasahi",
+    lines: ["Mayurbhanj, Belgodia Deulasahi", "Baripada, Mayurbhanj – 757001", "Orissa, India"],
+    street: "Mayurbhanj, Belgodia Deulasahi",
     locality: "Baripada",
     district: "Mayurbhanj",
     region: "Orissa",
