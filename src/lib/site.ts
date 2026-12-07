@@ -12,11 +12,11 @@ export const site = {
   phoneDisplay: "+91 72050 28787",
   /** Registered address, as on the company's official records. */
   address: {
-    lines: ["Mayurbhanj, Belgodia Deulasahi", "Baripada, Mayurbhanj – 757001", "Orissa, India"],
+    lines: ["Mayurbhanj, Belgodia Deulasahi", "Baripada, Mayurbhanj – 757001", "Odisha, India"],
     street: "Mayurbhanj, Belgodia Deulasahi",
     locality: "Baripada",
     district: "Mayurbhanj",
-    region: "Orissa",
+    region: "Odisha",
     postalCode: "757001",
     country: "IN",
   },
