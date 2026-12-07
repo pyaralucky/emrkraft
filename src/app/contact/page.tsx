@@ -1,4 +1,4 @@
-import { CalendarCheck, Mail, ShieldCheck } from "lucide-react";
+import { CalendarCheck, Mail, Phone, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { ContactForm } from "@/components/forms/contact-form";
 import { Container, Eyebrow, IconTile, JsonLd } from "@/components/ui/primitives";
@@ -15,6 +15,7 @@ export const metadata = buildMetadata({
 export default function ContactPage() {
   const options = [
     { icon: Mail, title: "Email us", body: site.email, href: `mailto:${site.email}` },
+    { icon: Phone, title: "Call us", body: site.phoneDisplay, href: `tel:${site.phone}` },
     { icon: CalendarCheck, title: "Book a product demo", body: "See EMRKraft in a guided walkthrough", href: "/request-demo" },
     { icon: ShieldCheck, title: "Security questions", body: "Read about our security approach", href: "/security" },
   ];
@@ -43,11 +44,17 @@ export default function ContactPage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-8 text-sm text-muted">
+            <address className="mt-8 text-sm leading-relaxed text-muted not-italic">
               <span className="font-semibold text-ink">{site.legalName}</span>
               <br />
-              India
-            </p>
+              <span className="font-medium text-ink">Registered office</span>
+              {site.address.lines.map((line) => (
+                <span key={line}>
+                  <br />
+                  {line}
+                </span>
+              ))}
+            </address>
           </div>
           <div className="rounded-[1.75rem] border border-line bg-white p-6 shadow-lift sm:p-10">
             <h2 className="font-display text-xl font-bold text-navy">Send us a message</h2>

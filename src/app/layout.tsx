@@ -32,6 +32,15 @@ const organizationLd = {
   logo: `${site.url}/icon.svg`,
   description: site.description,
   email: site.email,
+  telephone: site.phone,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address.street,
+    addressLocality: site.address.locality,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  },
   areaServed: "IN",
 };
 

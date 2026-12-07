@@ -8,6 +8,18 @@ export const site = {
   description:
     "EMRKraft is an AI-first electronic medical records and practice management platform for doctors, clinics and hospitals — patient records, clinical workflows and intelligent assistance in one connected system.",
   email: "hello@emrkraft.com",
+  phone: "+917205028787",
+  phoneDisplay: "+91 72050 28787",
+  /** Registered address, as on the company's official records. */
+  address: {
+    lines: ["1, Mayurbhanj, Belgodia Deulasahi", "Baripada, Mayurbhanj – 757001", "Orissa, India"],
+    street: "1, Mayurbhanj, Belgodia Deulasahi",
+    locality: "Baripada",
+    district: "Mayurbhanj",
+    region: "Orissa",
+    postalCode: "757001",
+    country: "IN",
+  },
   keywords: [
     "Electronic Medical Records Software India",
     "EMR Software for Doctors",

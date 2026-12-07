@@ -18,6 +18,16 @@ export function Footer() {
               <p className="mt-1 text-sm text-slate-400">Occasional notes on clinical workflows, AI and digital health.</p>
               <NewsletterForm className="mt-4" />
             </div>
+            <address className="mt-8 max-w-sm text-sm leading-relaxed text-slate-400 not-italic">
+              <span className="font-semibold text-slate-200">{site.legalName}</span>
+              <br />
+              <span className="text-slate-500">Registered office: </span>
+              {site.address.lines.join(", ")}
+              <br />
+              <a href={`tel:${site.phone}`} className="hover:text-white">
+                {site.phoneDisplay}
+              </a>
+            </address>
           </div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             {footerNav.map((group) => (
