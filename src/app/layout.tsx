@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   openGraph: { siteName: site.name, locale: "en_IN", type: "website", images: [ogImage] },
   twitter: { card: "summary_large_image", images: [ogImage.url] },
   formatDetection: { telephone: false },
+  // Meta (Facebook) domain verification
+  other: { "facebook-domain-verification": "cx0867w08cjsm0q0mv7jq1j71tj0ys" },
 };
 
 export const viewport: Viewport = { themeColor: "#101B2D", width: "device-width", initialScale: 1 };
