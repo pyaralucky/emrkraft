@@ -6,8 +6,6 @@ const phone = z
   .string()
   .trim()
   .regex(/^\+?[0-9][0-9\s\-()]{6,18}$/, "Please enter a valid phone number.");
-/** Honeypot: real people leave this hidden field empty. */
-const website = z.string().max(0).optional().or(z.literal(""));
 
 export const specialtyOptions = [
   "Dermatology",
@@ -31,7 +29,6 @@ export const demoRequestSchema = z.object({
   specialty: z.enum(specialtyOptions, "Please select a specialty."),
   doctors: z.enum(doctorCountOptions, "Please select the number of doctors."),
   message: z.string().trim().max(2000, "Message is too long.").optional().or(z.literal("")),
-  website,
 });
 
 export const contactSchema = z.object({
@@ -39,10 +36,9 @@ export const contactSchema = z.object({
   email,
   subject: z.string().trim().min(3, "Please add a subject.").max(150),
   message: z.string().trim().min(10, "Please tell us a little more.").max(3000, "Message is too long."),
-  website,
 });
 
-export const newsletterSchema = z.object({ email, website });
+export const newsletterSchema = z.object({ email });
 
 export type DemoRequestInput = z.infer<typeof demoRequestSchema>;
 export type ContactInput = z.infer<typeof contactSchema>;

@@ -6,7 +6,7 @@ import { FormError, FormSuccess, SubmitButton } from "./form-states";
 import { useFormSubmit } from "./use-form-submit";
 
 export function DemoForm() {
-  const { status, errors, message, onSubmit, clearError, reset } = useFormSubmit("/api/demo-request", demoRequestSchema);
+  const { status, errors, message, onSubmit, clearError, reset } = useFormSubmit("New demo request", demoRequestSchema);
 
   if (status === "success") {
     return (
@@ -32,7 +32,7 @@ export function DemoForm() {
       <SubmitButton loading={status === "loading"}>Request a Demo</SubmitButton>
       <p className="text-center text-xs text-muted">
         By submitting, you agree to our{" "}
-        <a href="/privacy" className="font-medium text-ink underline underline-offset-2">
+        <a href="/privacy/" className="font-medium text-ink underline underline-offset-2">
           Privacy Policy
         </a>
         . We only use your details to respond to this request.

@@ -1,19 +1,13 @@
 import type { NextConfig } from "next";
 
-const securityHeaders = [
-  { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "X-Frame-Options", value: "DENY" },
-  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
-  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
-];
-
+// Static export: `next build` writes plain HTML/CSS/JS to `out/`, which is
+// what GitHub Pages serves. There is no server, so no API routes or headers().
 const nextConfig: NextConfig = {
+  output: "export",
+  // Emit /about/index.html (not /about.html) so GitHub Pages resolves every URL.
+  trailingSlash: true,
   poweredByHeader: false,
   reactStrictMode: true,
-  async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
-  },
 };
 
 export default nextConfig;

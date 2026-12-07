@@ -6,7 +6,7 @@ import { CtaSection } from "@/components/sections/cta";
 import { HeroBackdrop } from "@/components/sections/page-hero";
 import { formatDate, getPost, posts } from "@/content/posts";
 import { breadcrumbLd, buildMetadata } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { absoluteUrl, site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -32,7 +32,7 @@ export default async function PostPage({ params }: Props) {
     dateModified: post.date,
     author: { "@type": "Organization", name: site.name, url: site.url },
     publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: `${site.url}/icon.svg` } },
-    mainEntityOfPage: `${site.url}/insights/${post.slug}`,
+    mainEntityOfPage: absoluteUrl(`/insights/${post.slug}`),
   };
 
   return (

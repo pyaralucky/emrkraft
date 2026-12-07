@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { site } from "./site";
+import { absoluteUrl, site } from "./site";
+
+export const ogImage = { url: "/og.png", width: 1200, height: 630, alt: "EMRKraft — Intelligence Behind Better Healthcare" };
 
 type SeoInput = {
   title: string;
@@ -13,7 +15,7 @@ type SeoInput = {
 
 /** Builds consistent title, canonical, Open Graph and Twitter metadata for a page. */
 export function buildMetadata({ title, description, path, keywords, type = "website", publishedTime, noIndex }: SeoInput): Metadata {
-  const url = `${site.url}${path === "/" ? "" : path}`;
+  const url = absoluteUrl(path);
   return {
     title,
     description,
@@ -27,9 +29,10 @@ export function buildMetadata({ title, description, path, keywords, type = "webs
       siteName: site.name,
       locale: "en_IN",
       type,
+      images: [ogImage],
       ...(publishedTime ? { publishedTime } : {}),
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images: [ogImage.url] },
   };
 }
 
@@ -41,7 +44,7 @@ export function breadcrumbLd(items: { name: string; path: string }[]) {
       "@type": "ListItem",
       position: i + 1,
       name: item.name,
-      item: `${site.url}${item.path === "/" ? "" : item.path}`,
+      item: absoluteUrl(item.path),
     })),
   };
 }

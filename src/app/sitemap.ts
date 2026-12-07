@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { posts } from "@/content/posts";
-import { site } from "@/lib/site";
+import { absoluteUrl } from "@/lib/site";
 
 const routes: { path: string; priority: number }[] = [
   { path: "", priority: 1 },
@@ -23,10 +23,12 @@ const routes: { path: string; priority: number }[] = [
   { path: "/terms", priority: 0.3 },
 ];
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   return [
-    ...routes.map((r) => ({ url: `${site.url}${r.path}`, lastModified: now, changeFrequency: "monthly" as const, priority: r.priority })),
-    ...posts.map((p) => ({ url: `${site.url}/insights/${p.slug}`, lastModified: new Date(p.date), changeFrequency: "yearly" as const, priority: 0.6 })),
+    ...routes.map((r) => ({ url: absoluteUrl(r.path), lastModified: now, changeFrequency: "monthly" as const, priority: r.priority })),
+    ...posts.map((p) => ({ url: absoluteUrl(`/insights/${p.slug}`), lastModified: new Date(p.date), changeFrequency: "yearly" as const, priority: 0.6 })),
   ];
 }

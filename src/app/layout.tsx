@@ -4,6 +4,7 @@ import { Analytics } from "@/components/layout/analytics";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { JsonLd } from "@/components/ui/primitives";
+import { ogImage } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -13,8 +14,8 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   keywords: [...site.keywords],
-  openGraph: { siteName: site.name, locale: "en_IN", type: "website" },
-  twitter: { card: "summary_large_image" },
+  openGraph: { siteName: site.name, locale: "en_IN", type: "website", images: [ogImage] },
+  twitter: { card: "summary_large_image", images: [ogImage.url] },
   formatDetection: { telephone: false },
 };
 

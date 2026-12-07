@@ -68,3 +68,6 @@ export const footerNav = [
     ],
   },
 ] as const;
+
+/** Absolute, canonical URL for a site path (always with a trailing slash, matching the export). */
+export const absoluteUrl = (path: string) => `${site.url}${path === "/" || path === "" ? "/" : `${path.replace(/\/$/, "")}/`}`;

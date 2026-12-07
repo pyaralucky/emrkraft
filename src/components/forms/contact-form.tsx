@@ -6,7 +6,7 @@ import { FormError, FormSuccess, SubmitButton } from "./form-states";
 import { useFormSubmit } from "./use-form-submit";
 
 export function ContactForm() {
-  const { status, errors, message, onSubmit, clearError, reset } = useFormSubmit("/api/contact", contactSchema);
+  const { status, errors, message, onSubmit, clearError, reset } = useFormSubmit("New contact message", contactSchema);
 
   if (status === "success") {
     return (

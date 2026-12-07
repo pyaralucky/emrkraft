@@ -3,7 +3,7 @@
 Marketing site for **EMRKraft** (emrkraft.com), an AI-first EMR and practice management platform.
 It is deliberately separate from the EMR application, which lives at `app.emrkraft.com`.
 
-**Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion · shadcn-style components (cva + tailwind-merge) · Zod · PostgreSQL (`pg`) · Resend (email)
+**Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion · shadcn-style components (cva + tailwind-merge) · Zod · Web3Forms (form delivery) · static export for GitHub Pages
 
 ## Run locally
 
@@ -13,7 +13,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Other scripts: `npm run build`, `npm start`, `npm run typecheck`.
+Other scripts: `npm run build` (writes the static site to `out/`), `npm run typecheck`.
 
 ## Pages
 
@@ -34,13 +34,13 @@ Other scripts: `npm run build`, `npm start`, `npm run typecheck`.
 | `/about`, `/contact`, `/request-demo`, `/login` | Company and conversion pages |
 | `/insights`, `/insights/[slug]` | Blog / Insights |
 | `/privacy`, `/terms` | Legal (starter text — needs legal review) |
-| `/sitemap.xml`, `/robots.txt`, `/opengraph-image` | SEO |
+| `/sitemap.xml`, `/robots.txt`, `/og.png` | SEO |
 
 ## Project structure
 
 ```
 src/
-  app/                  routes, API routes, sitemap, robots, OG image, global CSS
+  app/                  routes, sitemap, robots, global CSS
   components/
     ui/                 Button, Card, SectionHeading, Eyebrow, IconTile, StatusBadge …
     layout/             Header, Footer, Logo, Analytics
@@ -49,7 +49,7 @@ src/
     forms/              Demo, contact and newsletter forms + shared hook and fields
     motion/             Scroll-reveal wrapper
   content/              All copy and data (capabilities, specialties, pages, posts)
-  lib/                  site config, SEO helpers, Zod schemas, submission handler
+  lib/                  site config, SEO helpers, Zod schemas
 ```
 
 ## Editing content
@@ -82,30 +82,37 @@ Shadows: `shadow-soft`, `shadow-lift`, `shadow-product`. Card radius: `rounded-c
 
 ## Forms
 
-`/api/demo-request`, `/api/contact` and `/api/newsletter` share one handler (`src/lib/submissions.ts`):
-Zod validation (same schema client and server), honeypot spam trap, per-IP rate limiting, then
+The site is exported as static files, so there is no server. The demo, contact and newsletter
+forms validate in the browser (Zod), include a honeypot spam trap, and are delivered by
+[Web3Forms](https://web3forms.com), which emails each submission to your inbox.
 
-1. **PostgreSQL** — if `DATABASE_URL` is set, rows are saved to `website_submissions` (table is created automatically).
-2. **Email** — if `RESEND_API_KEY` is set, the team is notified at `LEADS_TO_EMAIL`.
+Get a free access key at web3forms.com (enter the inbox that should receive leads) and set it as
+`NEXT_PUBLIC_WEB3FORMS_KEY`. The key is public by design. Without a key, forms show an error
+asking the visitor to email you, so leads are never silently dropped.
 
-Configure at least one in production. With neither, production returns an error asking the visitor
-to email you (so leads are never silently dropped); in development submissions are logged to the console.
+## Deploying to emrkraft.com (GitHub Pages)
 
-## Deploying to emrkraft.com (Vercel)
+`.github/workflows/deploy.yml` builds the site and publishes it on every push to `main`.
 
-1. Import this repository at vercel.com → **Add New → Project** (framework is detected automatically).
-2. Add the environment variables from `.env.example` (Production scope). For Postgres, Vercel Marketplace → Neon or Supabase gives you a `DATABASE_URL`.
-3. Deploy, then open **Settings → Domains** and add `emrkraft.com` and `www.emrkraft.com` (redirect `www` → apex).
-4. At your domain registrar, set the DNS records Vercel shows (typically an `A` record for the apex and a `CNAME` for `www`). SSL is issued automatically.
-5. For email, verify `emrkraft.com` in Resend (adds SPF/DKIM DNS records) so `LEADS_FROM_EMAIL` can send.
-6. After launch: submit `https://emrkraft.com/sitemap.xml` in Google Search Console, and set `NEXT_PUBLIC_GA_ID` or `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` if you want analytics.
+1. Make sure the code is on the `main` branch.
+2. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+   (On a free GitHub account, Pages requires the repository to be public.)
+3. Repo **Settings → Secrets and variables → Actions → Variables → New repository variable**:
+   `NEXT_PUBLIC_WEB3FORMS_KEY` = your Web3Forms key. Optional: `NEXT_PUBLIC_GA_ID`,
+   `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`, `NEXT_PUBLIC_APP_URL`.
+4. Push to `main` (or run the workflow from the **Actions** tab) and wait for it to go green.
+5. **Settings → Pages → Custom domain:** `emrkraft.com`. At your registrar add:
+   - `A` records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - `CNAME` for `www` → `pyaralucky.github.io`
+6. Once DNS has propagated and the certificate is issued, tick **Enforce HTTPS**.
+7. Submit `https://emrkraft.com/sitemap.xml` in Google Search Console.
 
-Any Node 20+ host also works: `npm run build && npm start`.
+To preview the exported site locally: `npm run build && npx serve out`.
 
 ## Before launch checklist
 
 - [ ] Review every `planned` flag in `src/content/` against the actual product.
 - [ ] Confirm the contact email in `src/lib/site.ts` (`hello@emrkraft.com`).
 - [ ] Have `/privacy` and `/terms` reviewed by legal counsel.
-- [ ] Set `DATABASE_URL` and/or `RESEND_API_KEY` and send a test demo request.
+- [ ] Set the `NEXT_PUBLIC_WEB3FORMS_KEY` repository variable and send a test demo request.
 - [ ] Point `NEXT_PUBLIC_APP_URL` at the live application once `app.emrkraft.com` exists.

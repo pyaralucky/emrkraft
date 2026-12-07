@@ -7,7 +7,7 @@ import { Honeypot } from "./fields";
 import { useFormSubmit } from "./use-form-submit";
 
 export function NewsletterForm({ className }: { className?: string }) {
-  const { status, errors, message, onSubmit, clearError } = useFormSubmit("/api/newsletter", newsletterSchema);
+  const { status, errors, message, onSubmit, clearError } = useFormSubmit("New newsletter subscriber", newsletterSchema);
 
   if (status === "success") {
     return (
